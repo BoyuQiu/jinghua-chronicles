@@ -32,6 +32,7 @@ jobs:
         run: |
           unzip -q ./*.zip -d project
           sed -i '/^import android.app.\*;/a import android.content.DialogInterface;' project/jinghua-world/app/src/main/java/game/jinghua/app/MainActivity.java
+          sed -i 's/sdkVersion:/minSdkVersion:/g' project/jinghua-world/tools/AndroidBuild.java
 
       - name: Build APK
         working-directory: project/jinghua-world
