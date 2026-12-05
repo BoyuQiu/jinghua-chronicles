@@ -29,7 +29,9 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Extract project
-        run: unzip -q ./*.zip -d project
+        run: |
+          unzip -q ./*.zip -d project
+          sed -i '/^import android.app.\*;/a import android.content.DialogInterface;' project/jinghua-world/app/src/main/java/game/jinghua/app/MainActivity.java
 
       - name: Build APK
         working-directory: project/jinghua-world
