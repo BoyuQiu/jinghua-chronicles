@@ -199,6 +199,15 @@ public final class Finance {
         w.accounts.put(a.ownerId(),update(a,a.loan(),a.arrears(),b,a.accruedIncome(),a.accruedCost(),a.accrualDays()));w.validate();
     }
     public static void contribute(World w,long amount){positive(amount);if(amount>cash(w,w.playerId()))throw new IllegalArgumentException("个人现金不足");transfer(w,w.playerId(),w.player().householdId(),amount);w.validate();}
+    public static void payHouseholdArrears(World w,long amount){
+        positive(amount);
+        long player=w.playerId(), household=w.player().householdId();
+        if(amount>cash(w,player)||amount>account(w,household).arrears())
+            throw new IllegalArgumentException("金额超过个人现金或家庭欠费余额");
+        transfer(w,player,household,amount);
+        repayInternal(w,household,amount);
+        w.validate();
+    }
     public static void buy(World w,long amount){positive(amount);long id=w.playerId();if(amount>cash(w,id))throw new IllegalArgumentException("个人现金不足");post(w,Type.BUY,id,-amount,amount,0,0);w.validate();}
     public static void sell(World w,long amount){positive(amount);long id=w.playerId();if(amount>fund(w,id))throw new IllegalArgumentException("持有投资余额不足");post(w,Type.SELL,id,amount,-amount,0,0);w.validate();}
     public static void borrow(World w,long amount){

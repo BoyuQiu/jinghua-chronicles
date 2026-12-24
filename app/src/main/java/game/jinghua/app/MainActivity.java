@@ -338,7 +338,11 @@ public final class MainActivity extends Activity {
         add(content,button("查看及管理私人投资",()->{selected=7;render();},true),8);
         heading("家庭共同账户");
         add(content,button("查看家庭成员及教育支出",()->{selected=8;render();},false),8);
-        card(world.households().get(h).name(),"共同现金 "+cash(Finance.cash(world,h))+"\n共同负债 "+cash(Finance.liabilities(world,h))+"\n家庭净资产 "+cash(Finance.netWorth(world,h))+"\n家庭账款独立于个人，月度按成员分摊共同费用。",null);
+        card(world.households().get(h).name(),"共同现金 "+cash(Finance.cash(world,h))+"\n共同负债 "+cash(Finance.liabilities(world,h))+"\n其中共同欠费 "+cash(house.arrears())+"\n家庭净资产 "+cash(Finance.netWorth(world,h))+"\n家庭账款独立于个人，月度按成员分摊共同费用。",null);
+        if(house.arrears()>0){
+            long payable=Math.min(Math.min(Finance.cash(world,id),house.arrears()),100_000_000L);
+            add(content,button("偿还家庭欠费",()->amountDialog("用个人现金偿还家庭欠费",payable,v->Finance.payHouseholdArrears(world,v)),true),8);
+        }
         add(content,button("追加家庭储备金",()->amountDialog("追加家庭储备金",Finance.cash(world,id),v->Finance.contribute(world,v)),true),12);
         heading("个人交易流水 · 最近30条");
         journal(id);

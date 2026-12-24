@@ -51,6 +51,7 @@ public final class WorldTest {
         Files.delete(tmp);
         personalTests();
         financeTests();
+        householdPaymentTests();
         bureaucracyTests();
         economyTests();
         governanceTests();
@@ -83,6 +84,29 @@ public final class WorldTest {
             check(paused.saveCheckpoint(old) && first.load("auto").date().equals(old.date()),
                 "a paused advance still saves its completed day when the session is current");
         }
+    }
+
+    private static void householdPaymentTests() throws IOException {
+        World w=Scenario.create(491,"共担测试","女",25);
+        long player=w.playerId(), home=w.player().householdId();
+        Finance.Account a=w.accounts.get(home);
+        w.accounts.put(home,new Finance.Account(home,a.cashAssetId(),a.fundAssetId(),a.openingCash(),
+            a.loan(),a.arrears(),a.budget(),0,50_000_000,31));
+        Finance.settleHousehold(w,home);
+        long debt=w.accounts.get(home).arrears(), personal=Finance.cash(w,player), houseCash=Finance.cash(w,home);
+        long personalDebt=Finance.liabilities(w,player);
+        byte[] before=SaveStore.encode(w);
+        boolean rejected=false;
+        try{Finance.payHouseholdArrears(w,personal+1);}catch(IllegalArgumentException expected){rejected=true;}
+        check(rejected&&Arrays.equals(before,SaveStore.encode(w)),"household payment rejects insufficient cash without changing the world");
+        var date=w.date();
+        Finance.payHouseholdArrears(w,10_000);
+        check(w.accounts.get(home).arrears()==debt-10_000&&Finance.cash(w,player)==personal-10_000&&
+              Finance.cash(w,home)==houseCash&&Finance.liabilities(w,player)==personalDebt&&w.date().equals(date),
+              "household arrears decrease immediately without moving time or changing personal debt");
+        check(Finance.entries(w,home,2).stream().map(Finance.Entry::type).toList().equals(List.of(Finance.Type.REPAY,Finance.Type.CONTRIBUTION))&&
+              SaveStore.decode(SaveStore.encode(w)).accounts().get(home).arrears()==debt-10_000,
+              "household payment keeps both journal entries and survives save/load");
     }
 
     private static void personalTests() throws Exception {

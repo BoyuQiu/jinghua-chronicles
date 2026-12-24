@@ -108,7 +108,7 @@ public final class PlayGuide {
         if(pregnancy!=null)out.add(new Notice("pregnancy:"+pregnancy.id(),deadline(w,pregnancy.due(),14),"家庭新成员预计到来","提前了解家庭支出与安排。",pregnancy.due(),Page.FAMILY));
         for(var child:FamilyLife.children(w,id))if(FamilyLife.educationBlock(w,child.id(),FamilyLife.SchoolTrack.GENERAL)==null)
             out.add(new Notice("education:"+child.id(),Priority.ACTION,"子女教育选择",child.name()+" · 当前年龄 "+child.age(w.date())+"岁，可调整教育路径。",child.birth().plusYears(18),Page.FAMILY));
-        if(w.accounts.get(w.player().householdId()).arrears()>0)out.add(new Notice("household-arrears",Priority.URGENT,"共同家庭账户存在欠费","家庭债务与个人欠款分别核算；可查看家庭储备及划转。",null,Page.FINANCE));
+        if(w.accounts.get(w.player().householdId()).arrears()>0)out.add(new Notice("household-arrears",Priority.URGENT,"共同家庭账户存在欠费","可在财务页用个人现金偿还家庭欠费。",null,Page.FINANCE));
         if(w.accounts.get(id).arrears()>0)out.add(new Notice("arrears",Priority.URGENT,"存在欠费","查看现金与欠费情况。",null,Page.FINANCE));
         if(p.health()<45)out.add(new Notice("health",Priority.URGENT,"健康状态偏低","考虑休息或处理健康事件。",null,Page.HOME));
         if(p.energy()<25)out.add(new Notice("energy",Priority.ACTION,"精力不足","安排休息，避免过度消耗。",null,Page.HOME));
