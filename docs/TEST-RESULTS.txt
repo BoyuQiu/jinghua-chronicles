@@ -1,0 +1,270 @@
+warning: [options] system modules path not set in conjunction with -source 17
+1 warning
+PASS renamed republic
+PASS profiles and parents
+PASS 100 NPC + player
+PASS 1 country, 1 province, 2 cities, 6 counties, 12 towns
+PASS 35 organizations, 92 posts including government deputies
+PASS households and directed relationships
+PASS custom character
+PASS seed reproducibility
+PASS different seed
+PASS calendar and aging
+PASS scheduler boundaries
+PASS lossless snapshot round trip
+PASS 10 year continuation identical
+PASS 10-year long simulation
+PASS separate save slots
+PASS overwrite save
+PASS corruption rejected
+PASS unknown schema rejected without overwrite
+PASS slot traversal rejected
+PASS dangling reference rejected
+PASS one action consumes one day and energy
+PASS NPC automatic daily action
+PASS rest restores energy
+PASS targeted social interaction
+PASS reciprocal directional relation
+PASS family activity and kinship preserved
+PASS invalid action has no side effects
+PASS custom setup, action constraints
+PASS education age validation
+PASS practice grows skills
+PASS real V1 migration preserves world
+PASS migration renames country and fills profiles
+PASS migrated current schema roundtrip
+PASS separate financial accounts retain opening cash
+PASS family contribution conserves assets
+PASS investment purchase does not double count
+PASS fund redemption preserves net worth
+PASS borrowing adds equal liability
+PASS loan repayment preserves net worth
+PASS unaffordable transfer has no side effects
+PASS loan ceiling has no side effects
+PASS daily accrual follows occupation and budget
+PASS rest does not earn wages, cash not paid early
+PASS month rollover clears accrual exactly once
+PASS pay actual accrued wage
+PASS month living expense exactly 31 days
+PASS monthly loan interest and installment
+PASS shared costs paid once per household
+PASS NPC finances settle autonomously
+PASS NPCs invest surplus cash independently
+PASS seeded monthly investment valuation
+PASS budget trades cost for wellbeing
+PASS financial state roundtrip
+PASS unpaid bills become arrears, cash never negative
+PASS repayment prioritizes arrears
+PASS ledger reconciliation detects balance tampering
+PASS real V2 migration preserves progress and starts clean ledger
+PASS government rule coverage and separate identities
+PASS civilian has no official permission
+PASS entry positions only
+PASS civilian cannot skip ranks
+PASS unauthorized nomination rejected
+PASS application does not self appoint
+PASS one application at a time
+PASS pending application persisted
+PASS selection at deadline deterministic after reload
+PASS record score and decision
+PASS NPCs apply and compete autonomously
+PASS competitive appointment joins service and updates grade
+PASS appointment updates wage and career
+PASS clerk permissions restricted
+PASS work advances actual assigned task
+PASS minimum tenure blocks immediate promotion
+PASS real one-grade promotion through second competition
+PASS promotion transfers actual post and preserves history
+PASS deputy authority limited to own subordinate posts
+PASS working develops professional relations
+PASS retirement releases post and retains former grade
+PASS repeated underperformance removes incumbent
+PASS eligible candidates for subordinate vacancy
+PASS authorized recommendation does not directly appoint
+PASS resignation clears post and updates labor income
+PASS resigned post reopens
+PASS annual review retains completed service after resignation
+PASS withdrawal retains history
+PASS real V3 migration preserves finance and adds bureaucratic structure
+PASS schema 4 roundtrip
+PASS 12 independent local economies, 78 producers, 22 fiscal accounts
+PASS named enterprises included once, baseline not fake history
+PASS baseline sector ownership and labor statistics
+PASS complete monthly regional consolidation
+PASS GDP uses value added and sectors reconcile
+PASS enterprise taxes and public dividends received exactly once
+PASS fiscal transfers conserve public cash
+PASS consolidated fiscal excludes internal transfers
+PASS enterprise funds reconcile
+PASS treasury cash and debt reconcile
+PASS territorial reports and consolidated national debt
+PASS price and wage indices feed microeconomy
+PASS actual private wage follows local index
+PASS next month personal daily expenses reflect local CPI
+PASS fictional progressive personal income tax
+PASS personal income tax is actually posted to personal ledger
+PASS real growth and inflation history without fictitious year-on-year data
+PASS economic histories roundtrip
+PASS year-on-year GDP available only after comparable year
+PASS treasury tampering detected
+PASS real V4 migration preserves personnel and finance
+PASS migration prorates first macro month
+PASS 22 local administrations with no fabricated history
+PASS civilian cannot appropriate public funds
+PASS civilian cannot propose official project
+PASS budget allocation limits enforced
+PASS chief budget takes effect next full month
+PASS budget authorization does not transfer cash
+PASS chief authority restricted to own government
+PASS proposal alone does not spend or build
+PASS duplicate open project rejected
+PASS daily work advances approved selected project
+PASS project funding reconciles inside existing fiscal spending
+PASS approved budget changes next month with funding cap
+PASS cancellation preserves historical public expenses
+PASS completion requires fully funded and implemented project
+PASS funding ledger exact and cancelled project not funded again
+PASS monthly governance reviews record completion
+PASS schema 6 governance roundtrip
+PASS staff may propose but not authorize spending
+PASS staff cannot approve own proposal
+PASS NPC chief conducts actual seven day review
+PASS deputy budget is submitted for external approval
+PASS NPC chief approves deputy's austerity plan
+PASS real V5 migration preserves macro history without fabricated governance reports
+PASS first governance review after migration prorated
+PASS 22 political branches, independent membership
+PASS civilian without committee authority cannot convene
+PASS membership must pass actual approval
+PASS duplicate political membership application rejected
+PASS membership not approved before 30-day deadline
+PASS organization membership never grants administrative office or budget authority
+PASS same branch contact scope
+PASS organization contact costs a day and creates directional ties
+PASS organization contact cooldown
+PASS qualified member appointed to separate committee roster
+PASS voting records opinion without moving money
+PASS duplicate ballot rejected
+PASS NPC ballots and majority result closed after seven days
+PASS political meetings continue deterministically after reload
+PASS failed meeting has no policy advisory
+PASS party status does not affect entry exam scoring
+PASS exit retains ballot history and never changes civil employment
+PASS committee seat vacated on leaving organization
+PASS actual NPC government budget incorporates passed advice subject to solvency
+PASS actual competing office candidates gain rivalry
+PASS political reputation influences incumbents with bounded modifier
+PASS real V6 migration retains governance and does not invent political history
+PASS old candidate scores preserved with zero new modifier
+PASS migrated world continues and persists political state
+PASS private stake purchase exchanges cash for asset, never public money
+PASS civilian investment linked to real ledger, no official disclosure duty
+PASS duplicate investment rejected atomically
+PASS monthly private holding valued using actual regional economy
+PASS actual dividend income recorded in general cash ledger
+PASS sale realizes value and retains historic holding
+PASS investment and transactions persist
+PASS official local interests trigger 30-day reporting duty
+PASS actual declaration captures private and household interests
+PASS project overlap recognized by location and sector
+PASS conflicted chief cannot authorize own related project
+PASS conflicted budget automatically referred rather than self-approved
+PASS referral remains pending through waiting period
+PASS independent upper authority approves, conflicted official barred from execution
+PASS independent budget review preserves effective-month rule
+PASS cohabiting relative's actual investment triggers conflict and updated report
+PASS late report opens documented fact-review case and holds promotion
+PASS corrected first overdue filing yields warning after full review
+PASS uncorrected repeat failure imposes 90 day appointment restriction
+PASS repeated documented noncompliance causes dismissal and clears actual job authority
+PASS disclosures, referrals and sanctions survive schema 8 roundtrip
+PASS resignation preserves outstanding former-office filing duty
+PASS departed official remains subject to factual inquiry on outstanding duty
+PASS former official can correct filing and conclude outstanding duty
+PASS real V7 migration preserves politics and creates no fabricated investigations or investments
+PASS migrated world continues with integrity module
+PASS initial explicit parents and marriage migrated into family graph
+PASS close family excluded from romance
+PASS romance needs mutual affection and trust
+PASS bilateral dating record
+PASS marriage requires elapsed relationship duration
+PASS marriage creates an independent shared household
+PASS indexed historical finance verification preserves both residences on move date
+PASS marriage preserves personal investments and historical family ledger
+PASS planned birth scheduled rather than instant child
+PASS duplicate birth plan rejected
+PASS birth not before scheduled date
+PASS birth creates a real child with both parents
+PASS newborn has every required profile and independent zero-balance account
+PASS pending birth deterministic after reload
+PASS child cannot work, borrow into career, or enter adult romance
+PASS child maintenance billed to household not child
+PASS health treatment consumes a day and posts actual expense
+PASS health event recovers at recorded date
+PASS private job application changes occupation and income after deadline
+PASS separation preserves child household and both parental ties
+PASS nonresident parent contributes actual child support
+PASS family, health, jobs and historical cash transfers roundtrip
+PASS six-year child development enters school without salary
+PASS twelve-year secondary education milestone
+PASS fifteen-year guardian education choice
+PASS higher education track continues support through age 18
+PASS child graduates into independent salaried career after 21 simulated years
+PASS historical integrity evidence follows actual former cohabitation after marriage
+PASS historical household and integrity snapshots survive migration and save
+PASS real V8 migration keeps interests and reconstructs only known family roster
+PASS migrated world continues with family module
+PASS default integrated dashboard
+PASS progress derived and bounded
+PASS tutorial reflects actual completed actions
+PASS select growth path BALANCED
+PASS select growth path PUBLIC_SERVICE
+PASS select growth path WEALTH
+PASS select growth path FAMILY
+PASS guide settings persisted
+PASS changing guide cannot alter simulation or money
+PASS pending job appears with real date and route
+PASS existing urgent reminders do not trap resume
+PASS recruitment result interrupts exactly on due date
+PASS existing urgent reminders do not trap resume
+PASS actual important outcome surfaced and waiting notice clears
+PASS interrupted/resumed simulation equals ordinary time advance
+PASS manual cancellation stops at validated daily checkpoint
+PASS disabled auto pause preserves exact simulation
+PASS new urgent condition interrupts at daily boundary
+PASS real untreated illness creates actionable reminder
+PASS treatment clears reminder
+PASS real V9 migration preserves family history and defaults guide
+PASS V9 migration roundtrip into V10
+PASS migrated world remains playable
+PASS real V10 migration retains settings with original schedule
+PASS compressed V11 snapshot preserves complete history and reduces size
+PASS compressed trailing garbage rejected even with recomputed CRC
+PASS truncated compression rejected even with recomputed CRC
+PASS schedule persisted independently of guide ORIGINAL
+PASS sample schedule remains solvent and healthy ORIGINAL
+PASS schedule persisted independently of guide EARNINGS
+PASS sample schedule remains solvent and healthy EARNINGS
+PASS schedule persisted independently of guide LEARNING
+PASS sample schedule remains solvent and healthy LEARNING
+PASS schedule persisted independently of guide RELATIONSHIPS
+PASS sample schedule remains solvent and healthy RELATIONSHIPS
+PASS work priority earns more by spending more days working
+PASS learning priority produces real skill improvement
+PASS relationship priority uses more available days
+PASS manual action overrides automatic schedule
+PASS annual county recruitment reopens late entry opportunity
+PASS supplemental recruitment is a real county entry post
+PASS supplemental recruitment is a real county entry post
+PASS supplemental recruitment is a real county entry post
+PASS available recruitment linked to career dashboard
+PASS recruitment reminder becomes urgent before deadline
+PASS supplemental post uses actual competitive appointment process
+PASS annual supplemental staffing has capped establishment
+PASS common household arrears generate player reminder
+TOTAL 262 checks passed. Events after 11 years: 2556
+
+Module 12 Android main + instrumentation Java syntax parsed (not Android compilation).
+Android manifest/vector XML and CI workflow YAML parsed.
+APK audit synthetic ZIP structure self-test passed (no APK or signing generated).
+Actual build attempted: exit status 2, Android SDK/Gradle missing. Official SDK, Gradle and AGP endpoints timed out. No Android installation or device test.

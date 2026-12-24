@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'game.jinghua.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'game.jinghua.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 13
+        versionName '0.12.1'
+        testInstrumentationRunner 'game.jinghua.app.SmokeRunner'
+        testApplicationId 'game.jinghua.app.smoke.test'
+        manifestPlaceholders = [appLabel: '景华纪事']
+    }
+    // The smoke application has a separate UID and data directory from the playable build.
+    buildTypes {
+        smoke {
+            initWith debug
+            debuggable true
+            applicationIdSuffix '.smoke'
+            versionNameSuffix '-smoke'
+            manifestPlaceholders = [appLabel: '景华纪事·验收测试']
+            matchingFallbacks = ['debug']
+        }
+    }
+    testBuildType 'smoke'
+    sourceSets {
+        androidTest.assets.srcDirs += ['../core/src/test/resources']
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation project(':core') }

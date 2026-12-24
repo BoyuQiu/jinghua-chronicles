@@ -1,0 +1,6 @@
+Java: 21.0.13.1+2-1-deb13u1-Debian
+SDK: null
+Gradle: null
+MISSING: ANDROID_HOME / ANDROID_SDK_ROOT / local.properties sdk.dir
+MISSING: Gradle 8.9 on PATH (or project wrapper)
+NOT BUILT: 请配置真实 Android SDK 35 / Build Tools 35.0.0、JDK17、Gradle8.9；没有生成安装包。
