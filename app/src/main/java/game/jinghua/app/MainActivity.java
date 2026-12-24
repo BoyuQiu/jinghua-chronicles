@@ -82,6 +82,13 @@ public final class MainActivity extends Activity {
         root=column();root.setBackgroundColor(PAPER);
         root.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});
         setContentView(root);
+        if(android.os.Build.VERSION.SDK_INT>=35){
+            root.post(()->{
+                WindowInsetsController bars=getWindow().getInsetsController();
+                if(bars!=null)bars.setSystemBarsAppearance(WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                    WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+            });
+        }
         boolean compact=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         LinearLayout head=column();head.setBackgroundColor(INK);head.setPadding(dp(18),dp(compact?5:15),dp(18),dp(compact?5:14));
         add(head,label("景华纪事",compact?18:25,Color.WHITE,true),compact?0:4);
@@ -126,7 +133,11 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(Math.max(dp(48),width-dp(4)),-2);p.setMargins(dp(2),0,dp(2),0);row.addView(view,p);
     }
     private HorizontalScrollView navStrip(LinearLayout row,int selectedIndex,int itemWidth){
-        HorizontalScrollView scroll=new HorizontalScrollView(this);scroll.setHorizontalScrollBarEnabled(false);scroll.setFillViewport(true);scroll.addView(row);
+        HorizontalScrollView scroll=new HorizontalScrollView(this);
+        scroll.setHorizontalScrollBarEnabled(true);
+        scroll.setScrollbarFadingEnabled(false);
+        scroll.setFillViewport(true);
+        scroll.addView(row);
         scroll.post(()->{int left=dp(8)+selectedIndex*itemWidth;int right=left+itemWidth;if(right>scroll.getWidth())scroll.scrollTo(right-scroll.getWidth()+dp(8),0);});
         return scroll;
     }
